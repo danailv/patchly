@@ -1,0 +1,1518 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "Patchly",
+    "version": "1.0.0-rc.1"
+  },
+  "scan": {
+    "startedAt": "2026-12-26T11:30:26.866Z",
+    "durationMs": 890,
+    "offline": false
+  },
+  "project": {
+    "name": "vulnerable-shop",
+    "types": [
+      "Express",
+      "Supabase",
+      "Node.js"
+    ],
+    "packageManagers": [
+      "npm"
+    ]
+  },
+  "summary": {
+    "total": 45,
+    "bySeverity": {
+      "critical": 5,
+      "high": 22,
+      "medium": 11,
+      "low": 7,
+      "info": 0
+    },
+    "byCategory": {
+      "secrets": 8,
+      "dependencies": 24,
+      "configuration": 3,
+      "authentication": 3,
+      "supabase": 3,
+      "code": 4
+    }
+  },
+  "findings": [
+    {
+      "id": "3ebda5ba70451ad1",
+      "ruleId": "secrets/npm",
+      "title": "npm access token in a project file",
+      "category": "secrets",
+      "severity": "critical",
+      "confidence": "high",
+      "status": "potential",
+      "description": "This file contains text in the exact format of a real credential. Whether it is still valid was not checked.",
+      "impact": "Anyone who can read this file can use the credential. If the file was ever committed, it stays in the git history even after you delete it.",
+      "remediation": "Revoke the credential and create a new one, because removing it from the file is not enough. Then load the new one from an environment variable or a secret manager.",
+      "location": {
+        "path": ".npmrc",
+        "startLine": 1,
+        "startColumn": 23,
+        "endLine": 1,
+        "endColumn": 63
+      },
+      "references": [
+        {
+          "title": "OWASP: Secrets management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "de0813dbeac68186",
+      "ruleId": "secrets/privatekey",
+      "title": "Private key in a project file",
+      "category": "secrets",
+      "severity": "critical",
+      "confidence": "high",
+      "status": "potential",
+      "description": "This file contains text in the exact format of a real credential. Whether it is still valid was not checked.",
+      "impact": "Anyone who can read this file can use the credential. If the file was ever committed, it stays in the git history even after you delete it.",
+      "remediation": "Revoke the credential and create a new one, because removing it from the file is not enough. Then load the new one from an environment variable or a secret manager.",
+      "location": {
+        "path": "deploy/server.key",
+        "startLine": 1,
+        "startColumn": 1,
+        "endLine": 4,
+        "endColumn": 30
+      },
+      "references": [
+        {
+          "title": "OWASP: Secrets management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "39a892ea1f8185c2",
+      "ruleId": "deps/known-vulnerability",
+      "title": "minimist 1.2.5: Prototype Pollution in minimist",
+      "category": "dependencies",
+      "severity": "critical",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set minimist to 1.2.6 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 602
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-xvch-5gv4-984h",
+          "url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h"
+        }
+      ],
+      "dependency": {
+        "name": "minimist",
+        "installedVersion": "1.2.5",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": ">=1.0.0 <1.2.6",
+        "fixedVersion": "1.2.6",
+        "advisoryId": "GHSA-xvch-5gv4-984h",
+        "aliases": [
+          "CVE-2021-44906"
+        ],
+        "source": {
+          "title": "OSV: GHSA-xvch-5gv4-984h",
+          "url": "https://osv.dev/vulnerability/GHSA-xvch-5gv4-984h"
+        }
+      }
+    },
+    {
+      "id": "42e8e857a1ca1cf3",
+      "ruleId": "secrets/supabase-secret-key",
+      "title": "Supabase secret key in a project file",
+      "category": "secrets",
+      "severity": "critical",
+      "confidence": "high",
+      "status": "potential",
+      "description": "This file contains a Supabase secret or service_role key. These keys bypass Row Level Security. Whether it is still valid was not checked.",
+      "impact": "Anyone with this key can read, change and delete all data in the Supabase project. Anyone who can read this file can use the credential. If the file was ever committed, it stays in the git history even after you delete it.",
+      "remediation": "Revoke the credential and create a new one, because removing it from the file is not enough. Then load the new one from an environment variable or a secret manager. Use this key only on a server. Browser code needs the publishable or anon key.",
+      "location": {
+        "path": "src/admin.ts",
+        "startLine": 1,
+        "startColumn": 14,
+        "endLine": 1,
+        "endColumn": 189
+      },
+      "references": [
+        {
+          "title": "Supabase: Understanding API keys",
+          "url": "https://supabase.com/docs/guides/api/api-keys"
+        }
+      ]
+    },
+    {
+      "id": "c4a59e145e8ce7f9",
+      "ruleId": "secrets/stripe",
+      "title": "Stripe secret key in a project file",
+      "category": "secrets",
+      "severity": "critical",
+      "confidence": "high",
+      "status": "potential",
+      "description": "This file contains text in the exact format of a real credential. Whether it is still valid was not checked.",
+      "impact": "Anyone who can read this file can use the credential. If the file was ever committed, it stays in the git history even after you delete it.",
+      "remediation": "Revoke the credential and create a new one, because removing it from the file is not enough. Then load the new one from an environment variable or a secret manager.",
+      "location": {
+        "path": "src/billing.ts",
+        "startLine": 1,
+        "startColumn": 35,
+        "endLine": 1,
+        "endColumn": 67
+      },
+      "references": [
+        {
+          "title": "OWASP: Secrets management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "9516f6ee43cd3e88",
+      "ruleId": "secrets/env-file-not-ignored",
+      "title": "Environment file with secrets is not ignored by git",
+      "category": "secrets",
+      "severity": "high",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "This file holds values that look like secrets, and no .gitignore rule covers it. Whether it was already committed was not checked.",
+      "impact": "The next `git add .` can commit the file. Everyone with access to the repository, now or later, can then read the secrets.",
+      "remediation": "Add the file to .gitignore. If `git log -- <file>` shows it was committed, also replace every secret in it. Keep a .env.example without values for your team.",
+      "location": {
+        "path": ".env"
+      },
+      "evidence": "Variables: DATABASE_URL, SESSION_SECRET",
+      "references": [
+        {
+          "title": "OWASP: Secrets management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "99fd7011b6f786fe",
+      "ruleId": "secrets/database-connection-string",
+      "title": "Database URL with a password in a project file",
+      "category": "secrets",
+      "severity": "high",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "This file contains text in the exact format of a real credential. Whether it is still valid was not checked.",
+      "impact": "Anyone who can read this file can use the credential. If the file was ever committed, it stays in the git history even after you delete it.",
+      "remediation": "Revoke the credential and create a new one, because removing it from the file is not enough. Then load the new one from an environment variable or a secret manager.",
+      "location": {
+        "path": ".env",
+        "startLine": 1,
+        "startColumn": 14,
+        "endLine": 1,
+        "endColumn": 73
+      },
+      "references": [
+        {
+          "title": "OWASP: Secrets management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "8046e6f21424363e",
+      "ruleId": "deps/known-vulnerability",
+      "title": "body-parser 1.18.2: body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+      "category": "dependencies",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs body-parser; `npm why body-parser` shows which one. Update that package first. If it still installs an affected version, require body-parser 1.20.9 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 222
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-27r3-jxmh-p828",
+          "url": "https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828"
+        }
+      ],
+      "dependency": {
+        "name": "body-parser",
+        "installedVersion": "1.18.2",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": "<1.20.9",
+        "fixedVersion": "1.20.9",
+        "advisoryId": "GHSA-27r3-jxmh-p828",
+        "aliases": [
+          "CVE-2026-111181"
+        ],
+        "source": {
+          "title": "OSV: GHSA-27r3-jxmh-p828",
+          "url": "https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828"
+        }
+      }
+    },
+    {
+      "id": "0f6bee1d670bf1e3",
+      "ruleId": "deps/known-vulnerability",
+      "title": "body-parser 1.18.2: body-parser vulnerable to denial of service when url encoding is enabled",
+      "category": "dependencies",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs body-parser; `npm why body-parser` shows which one. Update that package first. If it still installs an affected version, require body-parser 1.20.3 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 222
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-qwcr-r2fm-qrc7",
+          "url": "https://osv.dev/vulnerability/GHSA-qwcr-r2fm-qrc7"
+        }
+      ],
+      "dependency": {
+        "name": "body-parser",
+        "installedVersion": "1.18.2",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": "<1.20.3",
+        "fixedVersion": "1.20.3",
+        "advisoryId": "GHSA-qwcr-r2fm-qrc7",
+        "aliases": [
+          "CVE-2024-45590"
+        ],
+        "source": {
+          "title": "OSV: GHSA-qwcr-r2fm-qrc7",
+          "url": "https://osv.dev/vulnerability/GHSA-qwcr-r2fm-qrc7"
+        }
+      }
+    },
+    {
+      "id": "6bd1bd3240d4ca17",
+      "ruleId": "deps/known-vulnerability",
+      "title": "lodash 4.17.20: Command Injection in lodash",
+      "category": "dependencies",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set lodash to 4.17.21 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 542
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-35jh-r3h4-6jhm",
+          "url": "https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm"
+        }
+      ],
+      "dependency": {
+        "name": "lodash",
+        "installedVersion": "4.17.20",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": "<4.17.21",
+        "fixedVersion": "4.17.21",
+        "advisoryId": "GHSA-35jh-r3h4-6jhm",
+        "aliases": [
+          "CVE-2021-23337"
+        ],
+        "source": {
+          "title": "OSV: GHSA-35jh-r3h4-6jhm",
+          "url": "https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm"
+        }
+      }
+    },
+    {
+      "id": "6375d1d318cdcadf",
+      "ruleId": "deps/known-vulnerability",
+      "title": "lodash 4.17.20: lodash vulnerable to Code Injection via `_.template` imports key names",
+      "category": "dependencies",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set lodash to 4.18.0 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 542
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-r5fr-rjxr-66jc",
+          "url": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc"
+        }
+      ],
+      "dependency": {
+        "name": "lodash",
+        "installedVersion": "4.17.20",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": ">=4.0.0 <4.18.0",
+        "fixedVersion": "4.18.0",
+        "advisoryId": "GHSA-r5fr-rjxr-66jc",
+        "aliases": [
+          "CVE-2026-4800"
+        ],
+        "source": {
+          "title": "OSV: GHSA-r5fr-rjxr-66jc",
+          "url": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc"
+        }
+      }
+    },
+    {
+      "id": "7a4803bfb4b2a9f9",
+      "ruleId": "deps/known-vulnerability",
+      "title": "lodash 4.17.15: Command Injection in lodash",
+      "category": "dependencies",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set lodash to 4.17.21 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 624
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-35jh-r3h4-6jhm",
+          "url": "https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm"
+        }
+      ],
+      "dependency": {
+        "name": "lodash",
+        "installedVersion": "4.17.15",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": "<4.17.21",
+        "fixedVersion": "4.17.21",
+        "advisoryId": "GHSA-35jh-r3h4-6jhm",
+        "aliases": [
+          "CVE-2021-23337"
+        ],
+        "source": {
+          "title": "OSV: GHSA-35jh-r3h4-6jhm",
+          "url": "https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm"
+        }
+      }
+    },
+    {
+      "id": "0441b6c90f94cb22",
+      "ruleId": "deps/known-vulnerability",
+      "title": "lodash 4.17.15: Prototype Pollution in lodash",
+      "category": "dependencies",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set lodash to 4.17.19 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 624
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-p6mc-m468-83gw",
+          "url": "https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw"
+        }
+      ],
+      "dependency": {
+        "name": "lodash",
+        "installedVersion": "4.17.15",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": ">=3.7.0 <4.17.19",
+        "fixedVersion": "4.17.19",
+        "advisoryId": "GHSA-p6mc-m468-83gw",
+        "aliases": [
+          "CVE-2020-8203"
+        ],
+        "source": {
+          "title": "OSV: GHSA-p6mc-m468-83gw",
+          "url": "https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw"
+        }
+      }
+    },
+    {
+      "id": "c10b4aab2f3ec90e",
+      "ruleId": "deps/known-vulnerability",
+      "title": "lodash 4.17.15: lodash vulnerable to Code Injection via `_.template` imports key names",
+      "category": "dependencies",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set lodash to 4.18.0 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 624
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-r5fr-rjxr-66jc",
+          "url": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc"
+        }
+      ],
+      "dependency": {
+        "name": "lodash",
+        "installedVersion": "4.17.15",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": ">=4.0.0 <4.18.0",
+        "fixedVersion": "4.18.0",
+        "advisoryId": "GHSA-r5fr-rjxr-66jc",
+        "aliases": [
+          "CVE-2026-4800"
+        ],
+        "source": {
+          "title": "OSV: GHSA-r5fr-rjxr-66jc",
+          "url": "https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc"
+        }
+      }
+    },
+    {
+      "id": "0f9f516aa35250fe",
+      "ruleId": "deps/known-vulnerability",
+      "title": "path-to-regexp 0.1.7: path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters",
+      "category": "dependencies",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs path-to-regexp; `npm why path-to-regexp` shows which one. Update that package first. If it still installs an affected version, require path-to-regexp 0.1.13 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 652
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-37ch-88jc-xwx2",
+          "url": "https://osv.dev/vulnerability/GHSA-37ch-88jc-xwx2"
+        }
+      ],
+      "dependency": {
+        "name": "path-to-regexp",
+        "installedVersion": "0.1.7",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": "<0.1.13",
+        "fixedVersion": "0.1.13",
+        "advisoryId": "GHSA-37ch-88jc-xwx2",
+        "aliases": [
+          "CVE-2024-45296",
+          "CVE-2026-4867",
+          "GHSA-9wv6-86v2-598j"
+        ],
+        "source": {
+          "title": "OSV: GHSA-37ch-88jc-xwx2",
+          "url": "https://osv.dev/vulnerability/GHSA-37ch-88jc-xwx2"
+        }
+      }
+    },
+    {
+      "id": "7ac9e547a59fbef2",
+      "ruleId": "deps/known-vulnerability",
+      "title": "path-to-regexp 0.1.7: path-to-regexp contains a ReDoS",
+      "category": "dependencies",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs path-to-regexp; `npm why path-to-regexp` shows which one. Update that package first. If it still installs an affected version, require path-to-regexp 0.1.12 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 652
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-rhx6-c78j-4q9w",
+          "url": "https://osv.dev/vulnerability/GHSA-rhx6-c78j-4q9w"
+        }
+      ],
+      "dependency": {
+        "name": "path-to-regexp",
+        "installedVersion": "0.1.7",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": "<0.1.12",
+        "fixedVersion": "0.1.12",
+        "advisoryId": "GHSA-rhx6-c78j-4q9w",
+        "aliases": [
+          "CVE-2024-52798"
+        ],
+        "source": {
+          "title": "OSV: GHSA-rhx6-c78j-4q9w",
+          "url": "https://osv.dev/vulnerability/GHSA-rhx6-c78j-4q9w"
+        }
+      }
+    },
+    {
+      "id": "f358ecc6efc5292e",
+      "ruleId": "deps/known-vulnerability",
+      "title": "qs 6.5.1: qs vulnerable to Prototype Pollution",
+      "category": "dependencies",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs qs; `npm why qs` shows which one. Update that package first. If it still installs an affected version, require qs 6.5.3 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 682
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-hrpp-h998-j3pp",
+          "url": "https://osv.dev/vulnerability/GHSA-hrpp-h998-j3pp"
+        }
+      ],
+      "dependency": {
+        "name": "qs",
+        "installedVersion": "6.5.1",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": ">=6.5.0 <6.5.3",
+        "fixedVersion": "6.5.3",
+        "advisoryId": "GHSA-hrpp-h998-j3pp",
+        "aliases": [
+          "CVE-2022-24999"
+        ],
+        "source": {
+          "title": "OSV: GHSA-hrpp-h998-j3pp",
+          "url": "https://osv.dev/vulnerability/GHSA-hrpp-h998-j3pp"
+        }
+      }
+    },
+    {
+      "id": "fa6d9753123a47bc",
+      "ruleId": "secrets/public-env-prefix",
+      "title": "Secret has a name that makes it public",
+      "category": "secrets",
+      "severity": "high",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "The variable name says it is a secret, but its prefix tells the build tool to include the value in browser code.",
+      "impact": "Once the variable is used in browser code, every visitor to the site can read it.",
+      "remediation": "Rename the variable without the public prefix and read it only on the server. If a site was already built with it, replace the secret.",
+      "location": {
+        "path": "src/client.ts",
+        "startLine": 1,
+        "startColumn": 30,
+        "endLine": 1,
+        "endColumn": 51
+      },
+      "evidence": "Variable: VITE_ADMIN_SECRET",
+      "references": [
+        {
+          "title": "Next.js: Environment variables for the browser",
+          "url": "https://nextjs.org/docs/app/guides/environment-variables"
+        },
+        {
+          "title": "Vite: Env variables and modes",
+          "url": "https://vite.dev/guide/env-and-mode"
+        }
+      ]
+    },
+    {
+      "id": "021bf9d57e69331e",
+      "ruleId": "config/cors-any-origin-with-credentials",
+      "title": "Any website can make logged-in requests (CORS)",
+      "category": "configuration",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "This CORS setting accepts every origin and also allows credentials, so browsers send cookies along.",
+      "impact": "A malicious website can call your API as the visitor who is logged in, and read the answers.",
+      "remediation": "List the exact origins you trust, for example origin: ['https://app.example.com']. If the API does not use cookies, remove the credentials setting.",
+      "location": {
+        "path": "src/server.ts",
+        "startLine": 2,
+        "startColumn": 14,
+        "endLine": 2,
+        "endColumn": 49
+      },
+      "references": [
+        {
+          "title": "MDN: Cross-Origin Resource Sharing",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+        }
+      ]
+    },
+    {
+      "id": "6f18c47b58582e19",
+      "ruleId": "auth/hardcoded-signing-secret",
+      "title": "Signing secret is written in the code",
+      "category": "authentication",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The secret that signs sessions or tokens is a fixed text in the source code.",
+      "impact": "Anyone who can read the code can create a valid session or token for any user.",
+      "remediation": "Generate a long random secret, load it from an environment variable, and stop the app at startup if it is missing. Replacing it logs everyone out once.",
+      "location": {
+        "path": "src/server.ts",
+        "startLine": 3,
+        "startColumn": 27,
+        "endLine": 3,
+        "endColumn": 41
+      },
+      "references": [
+        {
+          "title": "OWASP: Session management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+        },
+        {
+          "title": "RFC 8725: JSON Web Token best practices",
+          "url": "https://www.rfc-editor.org/rfc/rfc8725"
+        }
+      ]
+    },
+    {
+      "id": "0a0ad96be6297df1",
+      "ruleId": "code/dynamic-execution",
+      "title": "Code is built and run from a dynamic value",
+      "category": "code",
+      "severity": "high",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "eval() or the Function constructor is called with a value that is not fixed in the source.",
+      "impact": "If any part of that value can come from a user, they can run their own code in your application.",
+      "remediation": "Replace it with ordinary code. Use JSON.parse() for data, or an object that maps allowed names to functions.",
+      "location": {
+        "path": "src/server.ts",
+        "startLine": 4,
+        "startColumn": 24,
+        "endLine": 4,
+        "endColumn": 44
+      },
+      "references": [
+        {
+          "title": "CWE-95: Eval injection",
+          "url": "https://cwe.mitre.org/data/definitions/95.html"
+        }
+      ]
+    },
+    {
+      "id": "faaa6fb9d6d28c79",
+      "ruleId": "code/sql-injection",
+      "title": "SQL query is built from a dynamic value",
+      "category": "code",
+      "severity": "high",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "This query joins SQL text with a value, instead of sending the value to the database separately.",
+      "impact": "If the value can come from a user, they can change the query and read or modify other data.",
+      "remediation": "Use query parameters, for example query('SELECT * FROM users WHERE id = $1', [id]). For table or column names, check against a fixed list.",
+      "location": {
+        "path": "src/server.ts",
+        "startLine": 5,
+        "startColumn": 24,
+        "endLine": 5,
+        "endColumn": 82
+      },
+      "references": [
+        {
+          "title": "OWASP: SQL injection prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "5702689098e9d60b",
+      "ruleId": "code/command-injection",
+      "title": "Shell command is built from a dynamic value",
+      "category": "code",
+      "severity": "high",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "exec() runs its text in a shell, and this text includes a value that is not fixed in the source.",
+      "impact": "If the value can come from a user, they can add their own commands and run them on your server.",
+      "remediation": "Use execFile() or spawn() with the arguments in an array, which does not start a shell. Also check the value against a list of allowed inputs.",
+      "location": {
+        "path": "src/server.ts",
+        "startLine": 6,
+        "startColumn": 24,
+        "endLine": 6,
+        "endColumn": 57
+      },
+      "references": [
+        {
+          "title": "CWE-78: OS command injection",
+          "url": "https://cwe.mitre.org/data/definitions/78.html"
+        }
+      ]
+    },
+    {
+      "id": "3b109df4ebdf135a",
+      "ruleId": "auth/jwt-verification-weakened",
+      "title": "Token check is weakened",
+      "category": "authentication",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "jwt.verify() is told to accept unsigned tokens (algorithm 'none').",
+      "impact": "Anyone can write their own token and log in as any user.",
+      "remediation": "Allow only the algorithm you sign with, for example algorithms: ['HS256'].",
+      "location": {
+        "path": "src/server.ts",
+        "startLine": 7,
+        "startColumn": 38,
+        "endLine": 7,
+        "endColumn": 46
+      },
+      "references": [
+        {
+          "title": "RFC 8725: JSON Web Token best practices",
+          "url": "https://www.rfc-editor.org/rfc/rfc8725"
+        }
+      ]
+    },
+    {
+      "id": "958d07ddccd32608",
+      "ruleId": "config/tls-verification-disabled",
+      "title": "TLS certificate checking is turned off",
+      "category": "configuration",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "This code tells Node.js to accept any TLS certificate, including invalid ones.",
+      "impact": "Anyone between your server and the other side can read or change the traffic without being noticed.",
+      "remediation": "Remove the setting. For a private certificate authority, pass its certificate with the `ca` option or NODE_EXTRA_CA_CERTS.",
+      "location": {
+        "path": "src/server.ts",
+        "startLine": 8,
+        "startColumn": 17,
+        "endLine": 8,
+        "endColumn": 42
+      },
+      "references": [
+        {
+          "title": "CWE-295: Improper certificate validation",
+          "url": "https://cwe.mitre.org/data/definitions/295.html"
+        }
+      ]
+    },
+    {
+      "id": "9b554225035758da",
+      "ruleId": "supabase/rls-not-enabled",
+      "title": "Table has no Row Level Security",
+      "category": "supabase",
+      "severity": "high",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "The SQL files create this table in a schema that the Supabase API exposes, and never turn on Row Level Security (RLS). It may have been turned on in the Supabase dashboard.",
+      "impact": "Without RLS, anyone who has the public anon key can read and change every row in the table. That key is visible in your website's code.",
+      "remediation": "Run `alter table <name> enable row level security;` in a new migration, then add a policy for each kind of access you want to allow.",
+      "location": {
+        "path": "supabase/migrations/001_init.sql",
+        "startLine": 1,
+        "startColumn": 14
+      },
+      "evidence": "Table: public.orders",
+      "references": [
+        {
+          "title": "Supabase: Row Level Security",
+          "url": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+        }
+      ]
+    },
+    {
+      "id": "e584b1fc805f0189",
+      "ruleId": "supabase/policy-allows-all-writes",
+      "title": "Policy lets anyone change data",
+      "category": "supabase",
+      "severity": "high",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "This policy allows writing to the table with the condition `true`, so it applies to every row for these roles.",
+      "impact": "Everyone covered by the policy can add, change or delete rows, including those of other users.",
+      "remediation": "Compare the row with the current user, for example `using ((select auth.uid()) = user_id)`. Use `with check` in the same way for new rows.",
+      "location": {
+        "path": "supabase/migrations/001_init.sql",
+        "startLine": 4,
+        "startColumn": 27
+      },
+      "evidence": "Table: public.profiles, policy: \"anyone\", for: update, to: public",
+      "references": [
+        {
+          "title": "Supabase: Row Level Security",
+          "url": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+        }
+      ]
+    },
+    {
+      "id": "72299bd34e0be7e3",
+      "ruleId": "secrets/hardcoded-value",
+      "title": "Possible secret written in a file",
+      "category": "secrets",
+      "severity": "medium",
+      "confidence": "low",
+      "status": "potential",
+      "description": "A setting whose name suggests a secret has a fixed, random-looking value. This is judged by name and shape, so it can be a false alarm.",
+      "impact": "Anyone who can read this file can use the credential. If the file was ever committed, it stays in the git history even after you delete it.",
+      "remediation": "Revoke the credential and create a new one, because removing it from the file is not enough. Then load the new one from an environment variable or a secret manager.",
+      "location": {
+        "path": "config/app.yaml",
+        "startLine": 1,
+        "startColumn": 16,
+        "endLine": 1,
+        "endColumn": 28
+      },
+      "evidence": "Setting: smtp_password",
+      "references": [
+        {
+          "title": "OWASP: Secrets management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "aa2e94cbe97f173d",
+      "ruleId": "deps/known-vulnerability",
+      "title": "@babel/helpers 7.20.0: Babel has inefficient RegExp complexity in generated code with .replace when transpiling named capturing groups",
+      "category": "dependencies",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set @babel/helpers to 7.26.10 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 85
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-968p-4wvh-cqc8",
+          "url": "https://osv.dev/vulnerability/GHSA-968p-4wvh-cqc8"
+        }
+      ],
+      "dependency": {
+        "name": "@babel/helpers",
+        "installedVersion": "7.20.0",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": "<7.26.10",
+        "fixedVersion": "7.26.10",
+        "advisoryId": "GHSA-968p-4wvh-cqc8",
+        "aliases": [
+          "CVE-2025-27789"
+        ],
+        "source": {
+          "title": "OSV: GHSA-968p-4wvh-cqc8",
+          "url": "https://osv.dev/vulnerability/GHSA-968p-4wvh-cqc8"
+        }
+      }
+    },
+    {
+      "id": "48b8193e33f892bc",
+      "ruleId": "deps/known-vulnerability",
+      "title": "express 4.16.0: Express.js Open Redirect in malformed URLs",
+      "category": "dependencies",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set express to 4.19.2 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 363
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-rv95-896h-c2vc",
+          "url": "https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc"
+        }
+      ],
+      "dependency": {
+        "name": "express",
+        "installedVersion": "4.16.0",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": "<4.19.2",
+        "fixedVersion": "4.19.2",
+        "advisoryId": "GHSA-rv95-896h-c2vc",
+        "aliases": [
+          "CVE-2024-29041"
+        ],
+        "source": {
+          "title": "OSV: GHSA-rv95-896h-c2vc",
+          "url": "https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc"
+        }
+      }
+    },
+    {
+      "id": "9434f3acfd5d7dae",
+      "ruleId": "deps/known-vulnerability",
+      "title": "lodash 4.17.20: Regular Expression Denial of Service (ReDoS) in lodash",
+      "category": "dependencies",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set lodash to 4.17.21 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 542
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-29mw-wpgm-hmr9",
+          "url": "https://osv.dev/vulnerability/GHSA-29mw-wpgm-hmr9"
+        }
+      ],
+      "dependency": {
+        "name": "lodash",
+        "installedVersion": "4.17.20",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": ">=4.0.0 <4.17.21",
+        "fixedVersion": "4.17.21",
+        "advisoryId": "GHSA-29mw-wpgm-hmr9",
+        "aliases": [
+          "CVE-2020-28500"
+        ],
+        "source": {
+          "title": "OSV: GHSA-29mw-wpgm-hmr9",
+          "url": "https://osv.dev/vulnerability/GHSA-29mw-wpgm-hmr9"
+        }
+      }
+    },
+    {
+      "id": "7f9a3fdd387ff540",
+      "ruleId": "deps/known-vulnerability",
+      "title": "lodash 4.17.20: Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+      "category": "dependencies",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set lodash to 4.17.23 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 542
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-xxjr-mmjv-4gpg",
+          "url": "https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg"
+        }
+      ],
+      "dependency": {
+        "name": "lodash",
+        "installedVersion": "4.17.20",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": ">=4.0.0 <4.17.23",
+        "fixedVersion": "4.17.23",
+        "advisoryId": "GHSA-xxjr-mmjv-4gpg",
+        "aliases": [
+          "CVE-2025-13465"
+        ],
+        "source": {
+          "title": "OSV: GHSA-xxjr-mmjv-4gpg",
+          "url": "https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg"
+        }
+      }
+    },
+    {
+      "id": "67f0127a0de6d5c0",
+      "ruleId": "deps/known-vulnerability",
+      "title": "lodash 4.17.15: Regular Expression Denial of Service (ReDoS) in lodash",
+      "category": "dependencies",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set lodash to 4.17.21 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 624
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-29mw-wpgm-hmr9",
+          "url": "https://osv.dev/vulnerability/GHSA-29mw-wpgm-hmr9"
+        }
+      ],
+      "dependency": {
+        "name": "lodash",
+        "installedVersion": "4.17.15",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": ">=4.0.0 <4.17.21",
+        "fixedVersion": "4.17.21",
+        "advisoryId": "GHSA-29mw-wpgm-hmr9",
+        "aliases": [
+          "CVE-2020-28500"
+        ],
+        "source": {
+          "title": "OSV: GHSA-29mw-wpgm-hmr9",
+          "url": "https://osv.dev/vulnerability/GHSA-29mw-wpgm-hmr9"
+        }
+      }
+    },
+    {
+      "id": "9306f64b2d350dae",
+      "ruleId": "deps/known-vulnerability",
+      "title": "lodash 4.17.15: Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+      "category": "dependencies",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set lodash to 4.17.23 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 624
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-xxjr-mmjv-4gpg",
+          "url": "https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg"
+        }
+      ],
+      "dependency": {
+        "name": "lodash",
+        "installedVersion": "4.17.15",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": ">=4.0.0 <4.17.23",
+        "fixedVersion": "4.17.23",
+        "advisoryId": "GHSA-xxjr-mmjv-4gpg",
+        "aliases": [
+          "CVE-2025-13465"
+        ],
+        "source": {
+          "title": "OSV: GHSA-xxjr-mmjv-4gpg",
+          "url": "https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg"
+        }
+      }
+    },
+    {
+      "id": "ad0ec4b3c5f07ca2",
+      "ruleId": "deps/known-vulnerability",
+      "title": "qs 6.5.1: qs: Denial of Service via Attacker Controlled isBuffer",
+      "category": "dependencies",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs qs; `npm why qs` shows which one. Update that package first. If it still installs an affected version, require qs 6.16.0 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 682
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-4mjr-xmp4-gh2g",
+          "url": "https://osv.dev/vulnerability/GHSA-4mjr-xmp4-gh2g"
+        }
+      ],
+      "dependency": {
+        "name": "qs",
+        "installedVersion": "6.5.1",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": ">=2.2.5 <6.16.0",
+        "fixedVersion": "6.16.0",
+        "advisoryId": "GHSA-4mjr-xmp4-gh2g",
+        "aliases": [
+          "CVE-2026-82417"
+        ],
+        "source": {
+          "title": "OSV: GHSA-4mjr-xmp4-gh2g",
+          "url": "https://osv.dev/vulnerability/GHSA-4mjr-xmp4-gh2g"
+        }
+      }
+    },
+    {
+      "id": "5a94fc983afda10b",
+      "ruleId": "deps/known-vulnerability",
+      "title": "qs 6.5.1: qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion",
+      "category": "dependencies",
+      "severity": "medium",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs qs; `npm why qs` shows which one. Update that package first. If it still installs an affected version, require qs 6.14.1 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 682
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-6rw7-vpxm-498p",
+          "url": "https://osv.dev/vulnerability/GHSA-6rw7-vpxm-498p"
+        }
+      ],
+      "dependency": {
+        "name": "qs",
+        "installedVersion": "6.5.1",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": "<6.14.1",
+        "fixedVersion": "6.14.1",
+        "advisoryId": "GHSA-6rw7-vpxm-498p",
+        "aliases": [
+          "CVE-2025-15284"
+        ],
+        "source": {
+          "title": "OSV: GHSA-6rw7-vpxm-498p",
+          "url": "https://osv.dev/vulnerability/GHSA-6rw7-vpxm-498p"
+        }
+      }
+    },
+    {
+      "id": "abb250fc81623dbc",
+      "ruleId": "code/unsanitized-html",
+      "title": "HTML is inserted without visible sanitizing",
+      "category": "code",
+      "severity": "medium",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "A dynamic value is inserted into the page as raw HTML, and no sanitizer is visible at this point in the code.",
+      "impact": "If the value contains user input, an attacker can run scripts in other users' browsers (cross-site scripting).",
+      "remediation": "Render the value as text if you can. If it must be HTML, clean it first with a maintained library such as DOMPurify.",
+      "location": {
+        "path": "src/page.tsx",
+        "startLine": 1,
+        "startColumn": 32,
+        "endLine": 1,
+        "endColumn": 71
+      },
+      "references": [
+        {
+          "title": "OWASP: Cross-site scripting prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "ac82001ae4122f39",
+      "ruleId": "auth/insecure-cookie",
+      "title": "Cookie is missing a protection",
+      "category": "authentication",
+      "severity": "medium",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "This cookie sets httpOnly to false, so scripts on the page can read it.",
+      "impact": "If an attacker gets a script onto the page, they can steal the cookie and take over the session.",
+      "remediation": "Set httpOnly: true, secure: true and sameSite: 'lax' on cookies that identify a user. Cookies that page scripts need to read should not grant access.",
+      "location": {
+        "path": "src/server.ts",
+        "startLine": 3,
+        "startColumn": 51,
+        "endLine": 3,
+        "endColumn": 70
+      },
+      "references": [
+        {
+          "title": "OWASP: Session management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "0be0b41dcc8f9e3e",
+      "ruleId": "deps/known-vulnerability",
+      "title": "body-parser 1.18.2: body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement",
+      "category": "dependencies",
+      "severity": "low",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs body-parser; `npm why body-parser` shows which one. Update that package first. If it still installs an affected version, require body-parser 1.20.6 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 222
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-v422-hmwv-36x6",
+          "url": "https://osv.dev/vulnerability/GHSA-v422-hmwv-36x6"
+        }
+      ],
+      "dependency": {
+        "name": "body-parser",
+        "installedVersion": "1.18.2",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": "<1.20.6",
+        "fixedVersion": "1.20.6",
+        "advisoryId": "GHSA-v422-hmwv-36x6",
+        "aliases": [
+          "CVE-2026-12590"
+        ],
+        "source": {
+          "title": "OSV: GHSA-v422-hmwv-36x6",
+          "url": "https://osv.dev/vulnerability/GHSA-v422-hmwv-36x6"
+        }
+      }
+    },
+    {
+      "id": "d2a0058abc7dff6a",
+      "ruleId": "deps/known-vulnerability",
+      "title": "cookie 0.3.1: cookie accepts cookie name, path, and domain with out of bounds characters",
+      "category": "dependencies",
+      "severity": "low",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs cookie; `npm why cookie` shows which one. Update that package first. If it still installs an affected version, require cookie 0.7.0 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 285
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-pxg6-pf52-xh8x",
+          "url": "https://osv.dev/vulnerability/GHSA-pxg6-pf52-xh8x"
+        }
+      ],
+      "dependency": {
+        "name": "cookie",
+        "installedVersion": "0.3.1",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": "<0.7.0",
+        "fixedVersion": "0.7.0",
+        "advisoryId": "GHSA-pxg6-pf52-xh8x",
+        "aliases": [
+          "CVE-2024-47764"
+        ],
+        "source": {
+          "title": "OSV: GHSA-pxg6-pf52-xh8x",
+          "url": "https://osv.dev/vulnerability/GHSA-pxg6-pf52-xh8x"
+        }
+      }
+    },
+    {
+      "id": "a8ddd6fe347ff08e",
+      "ruleId": "deps/known-vulnerability",
+      "title": "express 4.16.0: express vulnerable to XSS via response.redirect()",
+      "category": "dependencies",
+      "severity": "low",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Set express to 4.20.0 or later in package.json, then run `npm install`.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 363
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-qw6h-vgh9-j6wx",
+          "url": "https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx"
+        }
+      ],
+      "dependency": {
+        "name": "express",
+        "installedVersion": "4.16.0",
+        "packageManager": "npm",
+        "relationship": "direct",
+        "vulnerableRange": "<4.20.0",
+        "fixedVersion": "4.20.0",
+        "advisoryId": "GHSA-qw6h-vgh9-j6wx",
+        "aliases": [
+          "CVE-2024-43796"
+        ],
+        "source": {
+          "title": "OSV: GHSA-qw6h-vgh9-j6wx",
+          "url": "https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx"
+        }
+      }
+    },
+    {
+      "id": "39a1fd0b6474e1db",
+      "ruleId": "deps/known-vulnerability",
+      "title": "send 0.16.0: send vulnerable to template injection that can lead to XSS",
+      "category": "dependencies",
+      "severity": "low",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs send; `npm why send` shows which one. Update that package first. If it still installs an affected version, require send 0.19.0 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 751
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-m6fv-jmcg-4jfg",
+          "url": "https://osv.dev/vulnerability/GHSA-m6fv-jmcg-4jfg"
+        }
+      ],
+      "dependency": {
+        "name": "send",
+        "installedVersion": "0.16.0",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": "<0.19.0",
+        "fixedVersion": "0.19.0",
+        "advisoryId": "GHSA-m6fv-jmcg-4jfg",
+        "aliases": [
+          "CVE-2024-43799"
+        ],
+        "source": {
+          "title": "OSV: GHSA-m6fv-jmcg-4jfg",
+          "url": "https://osv.dev/vulnerability/GHSA-m6fv-jmcg-4jfg"
+        }
+      }
+    },
+    {
+      "id": "a139a0c5531c538a",
+      "ruleId": "deps/known-vulnerability",
+      "title": "serve-static 1.13.0: serve-static vulnerable to template injection that can lead to XSS",
+      "category": "dependencies",
+      "severity": "low",
+      "confidence": "high",
+      "status": "confirmed",
+      "description": "The installed version is listed as affected in the OSV database. Its severity comes from the advisory.",
+      "impact": "Whether this affects your application depends on how it uses the package. The advisory describes what an attacker can do.",
+      "remediation": "Another package installs serve-static; `npm why serve-static` shows which one. Update that package first. If it still installs an affected version, require serve-static 1.16.0 with `overrides` in package.json.",
+      "location": {
+        "path": "package-lock.json",
+        "startLine": 790
+      },
+      "references": [
+        {
+          "title": "OSV: GHSA-cm22-4g7w-348p",
+          "url": "https://osv.dev/vulnerability/GHSA-cm22-4g7w-348p"
+        }
+      ],
+      "dependency": {
+        "name": "serve-static",
+        "installedVersion": "1.13.0",
+        "packageManager": "npm",
+        "relationship": "transitive",
+        "vulnerableRange": "<1.16.0",
+        "fixedVersion": "1.16.0",
+        "advisoryId": "GHSA-cm22-4g7w-348p",
+        "aliases": [
+          "CVE-2024-43800"
+        ],
+        "source": {
+          "title": "OSV: GHSA-cm22-4g7w-348p",
+          "url": "https://osv.dev/vulnerability/GHSA-cm22-4g7w-348p"
+        }
+      }
+    },
+    {
+      "id": "df75f1b04d301a1b",
+      "ruleId": "config/missing-security-headers",
+      "title": "Security headers are not set in the project",
+      "category": "configuration",
+      "severity": "low",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "No file in this app sets the headers listed here. They may still be added elsewhere, such as by a CDN, proxy or hosting provider.",
+      "impact": "These headers tell browsers to block common attacks, such as injected scripts and clickjacking. Without them, another mistake does more damage.",
+      "remediation": "In Express, add the helmet package. In Next.js, set headers in next.config. Then check the live site's response headers.",
+      "location": {
+        "path": "package.json"
+      },
+      "evidence": "Not found: Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options",
+      "references": [
+        {
+          "title": "OWASP: HTTP security headers",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "ff88a17a3904b8ad",
+      "ruleId": "supabase/function-without-jwt",
+      "title": "Edge Function can be called without logging in",
+      "category": "supabase",
+      "severity": "low",
+      "confidence": "medium",
+      "status": "potential",
+      "description": "config.toml turns off token checking (verify_jwt = false) for an Edge Function. This is normal for webhooks, if the function checks the caller itself.",
+      "impact": "Anyone on the internet can call the function.",
+      "remediation": "Remove the setting, or check a webhook signature or token at the start of the function.",
+      "location": {
+        "path": "supabase/config.toml",
+        "startLine": 5,
+        "startColumn": 1,
+        "endLine": 5,
+        "endColumn": 19
+      },
+      "references": [
+        {
+          "title": "Supabase: Function configuration",
+          "url": "https://supabase.com/docs/guides/functions/function-configuration"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "filesScanned": 14,
+    "filesSkipped": [],
+    "checks": [
+      {
+        "id": "secrets",
+        "name": "Exposed secrets",
+        "status": "completed"
+      },
+      {
+        "id": "dependencies",
+        "name": "Known vulnerabilities in dependencies",
+        "status": "completed"
+      },
+      {
+        "id": "code",
+        "name": "Unsafe code and configuration patterns",
+        "status": "completed"
+      },
+      {
+        "id": "headers",
+        "name": "Security headers",
+        "status": "completed"
+      },
+      {
+        "id": "supabase",
+        "name": "Supabase configuration and Row Level Security",
+        "status": "completed"
+      }
+    ]
+  },
+  "suppressedCount": 0,
+  "diagnostics": [],
+  "disclaimer": "This report covers only the checks listed under coverage. An absence of findings does not mean the project is secure."
+}

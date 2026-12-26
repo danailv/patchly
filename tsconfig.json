@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "resolveJsonModule": true
+  },
+  "include": [
+    "vitest.config.ts",
+    "vitest.live.config.ts",
+    "vitest.browser.config.ts",
+    "eslint.config.ts",
+    "tests",
+    "scripts"
+  ],
+  "exclude": ["tests/fixtures"]
+}

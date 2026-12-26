@@ -1,0 +1,32 @@
+name: Wrong or missing finding
+description: A false alarm, or a problem that was not found
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: "Replace every real secret with a made-up value of the same shape before you post."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options: [False alarm, Problem not found, Wrong severity or explanation]
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      placeholder: code/sql-injection
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest code or configuration that shows it
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is the result wrong?
+    validations:
+      required: true

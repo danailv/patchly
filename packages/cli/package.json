@@ -1,0 +1,45 @@
+{
+  "name": "patchly-cli",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "description": "Local security and code-quality scanner for JavaScript and TypeScript web projects",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "patchly": "./dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@babel/parser": "^8.1.9",
+    "@secretlint/core": "^15.1.0",
+    "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
+    "@yarnpkg/parsers": "^3.1.0",
+    "commander": "^15.1.0",
+    "ignore": "^7.0.18",
+    "libpg-query": "^18.3.0",
+    "semver": "^7.8.6",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@patchly-cli/scanner": "workspace:*",
+    "@patchly-cli/shared": "workspace:*"
+  },
+  "keywords": [
+    "security",
+    "scanner",
+    "secrets",
+    "vulnerabilities",
+    "supabase",
+    "sast"
+  ]
+}

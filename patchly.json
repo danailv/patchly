@@ -1,0 +1,14 @@
+{
+  "ignore": [
+    {
+      "rule": "deps/*",
+      "paths": ["tests/fixtures/"],
+      "reason": "Test lockfiles contain vulnerable versions on purpose. They are never installed."
+    },
+    {
+      "rule": "config/missing-security-headers",
+      "paths": ["tests/fixtures/"],
+      "reason": "Test manifests, not real apps."
+    }
+  ]
+}

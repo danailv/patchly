@@ -1,0 +1,21 @@
+{
+  "name": "@patchly-cli/shared",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "description": "Report schema and types shared by the Patchly scanner, CLI and dashboard",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "semver": "^7.8.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/semver": "^7.8.0"
+  }
+}

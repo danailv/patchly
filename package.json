@@ -1,0 +1,41 @@
+{
+  "name": "patchly-monorepo",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "description": "Local security and code-quality scanner for JavaScript and TypeScript web projects",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "tsc -p tsconfig.json && pnpm -r typecheck",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "test:watch": "vitest",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test",
+    "examples": "node scripts/examples.ts",
+    "test:browser": "vitest run --config vitest.browser.config.ts"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@patchly-cli/scanner": "workspace:*",
+    "@patchly-cli/shared": "workspace:*",
+    "@types/node": "^22.20.8",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jiti": "^2.7.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsdown": "^0.23.12",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

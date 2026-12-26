@@ -1,0 +1,296 @@
+Patchly 1.0.0-rc.1  vulnerable-shop
+Express, Supabase, Node.js
+
+CRITICAL  npm access token in a project file
+  secrets/npm | potential, high confidence
+  .npmrc:1:23
+
+  This file contains text in the exact format of a real credential. Whether it
+  is still valid was not checked.
+  Anyone who can read this file can use the credential. If the file was ever
+  committed, it stays in the git history even after you delete it.
+  Fix: Revoke the credential and create a new one, because removing it from the
+  file is not enough. Then load the new one from an environment variable or a
+  secret manager.
+
+CRITICAL  Private key in a project file
+  secrets/privatekey | potential, high confidence
+  deploy/server.key:1:1
+
+  This file contains text in the exact format of a real credential. Whether it
+  is still valid was not checked.
+  Anyone who can read this file can use the credential. If the file was ever
+  committed, it stays in the git history even after you delete it.
+  Fix: Revoke the credential and create a new one, because removing it from the
+  file is not enough. Then load the new one from an environment variable or a
+  secret manager.
+
+CRITICAL  Supabase secret key in a project file
+  secrets/supabase-secret-key | potential, high confidence
+  src/admin.ts:1:14
+
+  This file contains a Supabase secret or service_role key. These keys bypass
+  Row Level Security. Whether it is still valid was not checked.
+  Anyone with this key can read, change and delete all data in the Supabase
+  project. Anyone who can read this file can use the credential. If the file was
+  ever committed, it stays in the git history even after you delete it.
+  Fix: Revoke the credential and create a new one, because removing it from the
+  file is not enough. Then load the new one from an environment variable or a
+  secret manager. Use this key only on a server. Browser code needs the
+  publishable or anon key.
+
+CRITICAL  Stripe secret key in a project file
+  secrets/stripe | potential, high confidence
+  src/billing.ts:1:35
+
+  This file contains text in the exact format of a real credential. Whether it
+  is still valid was not checked.
+  Anyone who can read this file can use the credential. If the file was ever
+  committed, it stays in the git history even after you delete it.
+  Fix: Revoke the credential and create a new one, because removing it from the
+  file is not enough. Then load the new one from an environment variable or a
+  secret manager.
+
+HIGH  Environment file with secrets is not ignored by git
+  secrets/env-file-not-ignored | potential, medium confidence
+  .env
+    Variables: DATABASE_URL, SESSION_SECRET
+
+  This file holds values that look like secrets, and no .gitignore rule covers
+  it. Whether it was already committed was not checked.
+  The next `git add .` can commit the file. Everyone with access to the
+  repository, now or later, can then read the secrets.
+  Fix: Add the file to .gitignore. If `git log -- <file>` shows it was
+  committed, also replace every secret in it. Keep a .env.example without values
+  for your team.
+
+HIGH  Database URL with a password in a project file
+  secrets/database-connection-string | potential, medium confidence
+  .env:1:14
+
+  This file contains text in the exact format of a real credential. Whether it
+  is still valid was not checked.
+  Anyone who can read this file can use the credential. If the file was ever
+  committed, it stays in the git history even after you delete it.
+  Fix: Revoke the credential and create a new one, because removing it from the
+  file is not enough. Then load the new one from an environment variable or a
+  secret manager.
+
+HIGH  Secret has a name that makes it public
+  secrets/public-env-prefix | potential, medium confidence
+  src/client.ts:1:30
+    Variable: VITE_ADMIN_SECRET
+
+  The variable name says it is a secret, but its prefix tells the build tool to
+  include the value in browser code.
+  Once the variable is used in browser code, every visitor to the site can read
+  it.
+  Fix: Rename the variable without the public prefix and read it only on the
+  server. If a site was already built with it, replace the secret.
+
+HIGH  Any website can make logged-in requests (CORS)
+  config/cors-any-origin-with-credentials | confirmed, high confidence
+  src/server.ts:2:14
+
+  This CORS setting accepts every origin and also allows credentials, so
+  browsers send cookies along.
+  A malicious website can call your API as the visitor who is logged in, and
+  read the answers.
+  Fix: List the exact origins you trust, for example origin:
+  ['https://app.example.com']. If the API does not use cookies, remove the
+  credentials setting.
+
+HIGH  Signing secret is written in the code
+  auth/hardcoded-signing-secret | confirmed, high confidence
+  src/server.ts:3:27
+
+  The secret that signs sessions or tokens is a fixed text in the source code.
+  Anyone who can read the code can create a valid session or token for any user.
+  Fix: Generate a long random secret, load it from an environment variable, and
+  stop the app at startup if it is missing. Replacing it logs everyone out once.
+
+HIGH  Code is built and run from a dynamic value
+  code/dynamic-execution | potential, medium confidence
+  src/server.ts:4:24
+
+  eval() or the Function constructor is called with a value that is not fixed in
+  the source.
+  If any part of that value can come from a user, they can run their own code in
+  your application.
+  Fix: Replace it with ordinary code. Use JSON.parse() for data, or an object
+  that maps allowed names to functions.
+
+HIGH  SQL query is built from a dynamic value
+  code/sql-injection | potential, medium confidence
+  src/server.ts:5:24
+
+  This query joins SQL text with a value, instead of sending the value to the
+  database separately.
+  If the value can come from a user, they can change the query and read or
+  modify other data.
+  Fix: Use query parameters, for example query('SELECT * FROM users WHERE id =
+  $1', [id]). For table or column names, check against a fixed list.
+
+HIGH  Shell command is built from a dynamic value
+  code/command-injection | potential, medium confidence
+  src/server.ts:6:24
+
+  exec() runs its text in a shell, and this text includes a value that is not
+  fixed in the source.
+  If the value can come from a user, they can add their own commands and run
+  them on your server.
+  Fix: Use execFile() or spawn() with the arguments in an array, which does not
+  start a shell. Also check the value against a list of allowed inputs.
+
+HIGH  Token check is weakened
+  auth/jwt-verification-weakened | confirmed, high confidence
+  src/server.ts:7:38
+
+  jwt.verify() is told to accept unsigned tokens (algorithm 'none').
+  Anyone can write their own token and log in as any user.
+  Fix: Allow only the algorithm you sign with, for example algorithms:
+  ['HS256'].
+
+HIGH  TLS certificate checking is turned off
+  config/tls-verification-disabled | confirmed, high confidence
+  src/server.ts:8:17
+
+  This code tells Node.js to accept any TLS certificate, including invalid ones.
+  Anyone between your server and the other side can read or change the traffic
+  without being noticed.
+  Fix: Remove the setting. For a private certificate authority, pass its
+  certificate with the `ca` option or NODE_EXTRA_CA_CERTS.
+
+HIGH  Table has no Row Level Security
+  supabase/rls-not-enabled | potential, medium confidence
+  supabase/migrations/001_init.sql:1:14
+    Table: public.orders
+
+  The SQL files create this table in a schema that the Supabase API exposes, and
+  never turn on Row Level Security (RLS). It may have been turned on in the
+  Supabase dashboard.
+  Without RLS, anyone who has the public anon key can read and change every row
+  in the table. That key is visible in your website's code.
+  Fix: Run `alter table <name> enable row level security;` in a new migration,
+  then add a policy for each kind of access you want to allow.
+
+HIGH  Policy lets anyone change data
+  supabase/policy-allows-all-writes | confirmed, high confidence
+  supabase/migrations/001_init.sql:4:27
+    Table: public.profiles, policy: "anyone", for: update, to: public
+
+  This policy allows writing to the table with the condition `true`, so it
+  applies to every row for these roles.
+  Everyone covered by the policy can add, change or delete rows, including those
+  of other users.
+  Fix: Compare the row with the current user, for example `using ((select
+  auth.uid()) = user_id)`. Use `with check` in the same way for new rows.
+
+MEDIUM  Possible secret written in a file
+  secrets/hardcoded-value | potential, low confidence
+  config/app.yaml:1:16
+    Setting: smtp_password
+
+  A setting whose name suggests a secret has a fixed, random-looking value. This
+  is judged by name and shape, so it can be a false alarm.
+  Anyone who can read this file can use the credential. If the file was ever
+  committed, it stays in the git history even after you delete it.
+  Fix: Revoke the credential and create a new one, because removing it from the
+  file is not enough. Then load the new one from an environment variable or a
+  secret manager.
+
+MEDIUM  HTML is inserted without visible sanitizing
+  code/unsanitized-html | potential, medium confidence
+  src/page.tsx:1:32
+
+  A dynamic value is inserted into the page as raw HTML, and no sanitizer is
+  visible at this point in the code.
+  If the value contains user input, an attacker can run scripts in other users'
+  browsers (cross-site scripting).
+  Fix: Render the value as text if you can. If it must be HTML, clean it first
+  with a maintained library such as DOMPurify.
+
+MEDIUM  Cookie is missing a protection
+  auth/insecure-cookie | potential, medium confidence
+  src/server.ts:3:51
+
+  This cookie sets httpOnly to false, so scripts on the page can read it.
+  If an attacker gets a script onto the page, they can steal the cookie and take
+  over the session.
+  Fix: Set httpOnly: true, secure: true and sameSite: 'lax' on cookies that
+  identify a user. Cookies that page scripts need to read should not grant
+  access.
+
+LOW  Security headers are not set in the project
+  config/missing-security-headers | potential, medium confidence
+  package.json
+    Not found: Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options
+
+  No file in this app sets the headers listed here. They may still be added
+  elsewhere, such as by a CDN, proxy or hosting provider.
+  These headers tell browsers to block common attacks, such as injected scripts
+  and clickjacking. Without them, another mistake does more damage.
+  Fix: In Express, add the helmet package. In Next.js, set headers in
+  next.config. Then check the live site's response headers.
+
+LOW  Edge Function can be called without logging in
+  supabase/function-without-jwt | potential, medium confidence
+  supabase/config.toml:5:1
+
+  config.toml turns off token checking (verify_jwt = false) for an Edge
+  Function. This is normal for webhooks, if the function checks the caller
+  itself.
+  Anyone on the internet can call the function.
+  Fix: Remove the setting, or check a webhook signature or token at the start of
+  the function.
+
+Vulnerable packages
+  CRITICAL  minimist 1.2.5  1 advisory, direct
+    Fix: update to 1.2.6 or later
+    GHSA-xvch-5gv4-984h
+  HIGH  lodash 4.17.15  5 advisories, direct
+    Fix: update to 4.18.0 or later
+    GHSA-35jh-r3h4-6jhm, GHSA-p6mc-m468-83gw, GHSA-r5fr-rjxr-66jc and 2 more
+  HIGH  lodash 4.17.20  4 advisories, direct
+    Fix: update to 4.18.0 or later
+    GHSA-35jh-r3h4-6jhm, GHSA-r5fr-rjxr-66jc, GHSA-29mw-wpgm-hmr9 and 1 more
+  HIGH  body-parser 1.18.2  3 advisories, transitive
+    Fix: update to 1.20.9 or later
+    GHSA-27r3-jxmh-p828, GHSA-qwcr-r2fm-qrc7, GHSA-v422-hmwv-36x6
+  HIGH  qs 6.5.1  3 advisories, transitive
+    Fix: update to 6.16.0 or later
+    GHSA-hrpp-h998-j3pp, GHSA-4mjr-xmp4-gh2g, GHSA-6rw7-vpxm-498p
+  HIGH  path-to-regexp 0.1.7  2 advisories, transitive
+    Fix: update to 0.1.13 or later
+    GHSA-37ch-88jc-xwx2, GHSA-rhx6-c78j-4q9w
+  MEDIUM  express 4.16.0  2 advisories, direct
+    Fix: update to 4.20.0 or later
+    GHSA-rv95-896h-c2vc, GHSA-qw6h-vgh9-j6wx
+  MEDIUM  @babel/helpers 7.20.0  1 advisory, direct
+    Fix: update to 7.26.10 or later
+    GHSA-968p-4wvh-cqc8
+  LOW  cookie 0.3.1  1 advisory, transitive
+    Fix: update to 0.7.0 or later
+    GHSA-pxg6-pf52-xh8x
+  LOW  send 0.16.0  1 advisory, transitive
+    Fix: update to 0.19.0 or later
+    GHSA-m6fv-jmcg-4jfg
+  LOW  serve-static 1.13.0  1 advisory, transitive
+    Fix: update to 1.16.0 or later
+    GHSA-cm22-4g7w-348p
+  Look up an advisory at https://osv.dev/vulnerability/<id>. The JSON report has
+  all details.
+
+Summary
+  45 findings: 5 critical, 22 high, 11 medium, 7 low
+
+Coverage
+  Exposed secrets: done
+  Known vulnerabilities in dependencies: done
+  Unsafe code and configuration patterns: done
+  Security headers: done
+  Supabase configuration and Row Level Security: done
+  14 files read
+
+This report covers only the checks listed under coverage. An absence of findings
+does not mean the project is secure.
